@@ -31,8 +31,21 @@ def draw():
         screen.draw.line(line[0], line[1], (255, 255, 255))
     if next_satellite < number_of_satellite:
         total_time = time() - start_time
-        screen.draw.text(str(round(total_time, 1)), (10, 10), fontsize=30)
+        screen.draw.text(str(round(total_time, 1)), (10, 10),  fontsize=30)
     else:
         screen.draw.text(str(round(total_time, 1)), (10, 10), fontsize=30)
+        screen.draw.text("You won! Time: " + str(round(total_time, 1)) + " seconds", center=(WIDTH / 2, HEIGHT / 2), fontsize=50, color="white",)
+        screen.draw.text("Click to play again", center=(WIDTH / 2, HEIGHT / 2 + 50), fontsize=30, color="white",)
+def on_mouse_down(pos):
+    global next_satellite,lines
+    if next_satellite<number_of_satellite:
+        if satellites[next_satellite].collidepoint(pos):
+            if next_satellite:
+                lines.append((satellites[next_satellite-1].center,satellites[next_satellite].center))
+            next_satellite = next_satellite + 1
+    else:
+        lines = []
+        next_satellite = 0
+
 create_satellites()
 pgzrun.go()
